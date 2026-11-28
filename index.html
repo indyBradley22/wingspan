@@ -230,6 +230,16 @@ const c5Photo = "c5.jpg";
 const t6Photo = "t6.jpg";
 const kc46Photo = "kc46.jpg";
 
+const f105Photo = "f105.jpg";
+const rafalePhoto = "rafale.jpg";
+const typhoonPhoto = "typhoon.jpg";
+const mh60Photo = "mh60.jpg";
+const t45Photo = "t45.jpg";
+const c27Photo = "c27.jpg";
+const p47Photo = "p47.jpg";
+const x15Photo = "x15.jpg";
+const f111Photo = "f111.jpg";
+
 const puzzles = [
   { name: "F-16 Fighting Falcon", img: f16Photo, focus: [29, 45], real: true,
     credit: "U.S. Air Force photo by Airman Annika Schermerhorn, 64th Aggressor Squadron, Nellis AFB (public domain).",
@@ -402,6 +412,33 @@ const puzzles = [
   { name: "KC-46 Pegasus", img: kc46Photo, focus: [88, 53], zooms: [7, 4.5, 3, 1.8, 1], real: true,
     credit: "Photographer and source to be added.",
     fact: "The KC-46 Pegasus is built from a Boeing 767 airliner and refuels other aircraft in mid-air using a boom at the tail and pods on its wings." },
+  { name: "F-105 Thunderchief", img: f105Photo, focus: [64, 28], zooms: [5, 3.5, 2.5, 1.6, 1], real: true, batch: 2,
+    credit: "Photographer and source to be added.",
+    fact: "The F-105 Thunderchief, nicknamed the Thud, was a main Air Force strike aircraft in the Vietnam War. It could carry bombs inside a bay in its belly." },
+  { name: "Dassault Rafale", img: rafalePhoto, focus: [63, 33], zooms: [7, 4.5, 3, 1.8, 1], real: true, batch: 2,
+    credit: "Photographer and source to be added.",
+    fact: "The Rafale is a French fighter that can fly from both aircraft carriers and land bases. Its small wings near the front, called canards, help it maneuver." },
+  { name: "Eurofighter Typhoon", img: typhoonPhoto, focus: [27, 49], zooms: [5, 3.5, 2.5, 1.6, 1], real: true, batch: 2,
+    credit: "Photo: Markus Zinnner, Austrian Armed Forces (Bundesheer). License to be confirmed.",
+    fact: "The Eurofighter Typhoon is built by a group of European countries. Its delta wing and canards make it very agile." },
+  { name: "MH-60 Seahawk", img: mh60Photo, focus: [38, 39], zooms: [7, 4.5, 3, 1.8, 1], real: true, batch: 2,
+    credit: "U.S. Navy photo by MC3 William S. Parker.",
+    fact: "The MH-60 Seahawk is the Navy’s version of the Black Hawk helicopter, used for rescue, cargo, and anti-submarine missions." },
+  { name: "T-45 Goshawk", img: t45Photo, focus: [42, 54], zooms: [7, 4.5, 3, 1.8, 1], real: true, batch: 2,
+    credit: "U.S. Navy photo by Lt. j.g. John A. Ivancic.",
+    fact: "The T-45 Goshawk trains Navy and Marine pilots to land on aircraft carriers. It has a tail hook for catching the arresting wires." },
+  { name: "C-27J Spartan", img: c27Photo, focus: [84, 38], zooms: [7, 4.5, 3, 1.8, 1], real: true, batch: 2,
+    credit: "Photographer and source to be added.",
+    fact: "The C-27J Spartan is a twin-engine cargo plane built to fly into small, rough airstrips. It shares many parts with the C-130J." },
+  { name: "P-47 Thunderbolt", img: p47Photo, focus: [83, 47], zooms: [7, 4.5, 3, 1.8, 1], real: true, batch: 2,
+    credit: "Photographer and source to be added.",
+    fact: "The P-47 Thunderbolt was one of the heaviest single-engine fighters of WWII. Its big radial engine and eight machine guns made it a feared ground-attack plane." },
+  { name: "X-15", img: x15Photo, focus: [12, 52], zooms: [7, 4.5, 3, 1.8, 1], real: true, batch: 2,
+    credit: "Photographer and source to be added.",
+    fact: "The X-15 was a rocket-powered research plane that flew to the edge of space. A bomber carried it up and dropped it before it lit its engine." },
+  { name: "F-111 Aardvark", img: f111Photo, focus: [62, 47], zooms: [5, 3.5, 2.5, 1.6, 1], real: true, batch: 2,
+    credit: "Photographer and source to be added.",
+    fact: "The F-111 Aardvark had wings that swing back for high speed, and it could fly very fast at very low altitude." },
 ];
 
 // Only puzzles with real photos are playable. Placeholder-art puzzles stay in the list but are skipped.
@@ -413,7 +450,10 @@ function seededShuffle(arr, seed) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-const live = seededShuffle(puzzles.filter(p => p.real), 2026);
+// The first batch keeps its original scrambled order forever. Newer batches are added after it,
+// so planes already scheduled for upcoming days never change when you add more.
+const live = seededShuffle(puzzles.filter(p => p.real && !p.batch), 2026)
+  .concat(seededShuffle(puzzles.filter(p => p.real && p.batch === 2), 2027));
 
 // Extra names so the autocomplete list has plenty of wrong options too.
 const extras = [
@@ -442,7 +482,7 @@ const extras = [
   "Cessna 150", "Cessna 182 Skylane", "Piper Cub", "Piper PA-28 Cherokee", "Beechcraft Bonanza", "Cirrus SR22", "Diamond DA40",
   "Mooney M20", "de Havilland Beaver", "Pilatus PC-12", "Learjet 45", "Gulfstream G650",
   // World jets
-  "Eurofighter Typhoon", "Dassault Rafale", "Saab Gripen", "Su-27 Flanker", "Su-57 Felon", "MiG-15", "MiG-21", "MiG-29 Fulcrum"
+  "Eurofighter Typhoon", "C-27J Spartan", "Dassault Rafale", "Saab Gripen", "Su-27 Flanker", "Su-57 Felon", "MiG-15", "MiG-21", "MiG-29 Fulcrum"
 ];
 
 /* ================================================================
@@ -470,7 +510,9 @@ const TESTING = dayOffset !== 0;
 // Day number = days since 1970 on the player's own clock, so new planes appear at their local midnight.
 const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000) + dayOffset;
 // Which puzzle is plane #slot (0, 1, 2) today? Same math for everyone, so everyone gets the same three.
-const dailyIndex = slot => (today * DAILY + slot) % live.length;
+// Day 0 is the launch day. Plane number = (days since launch) x 3 + slot, so new photos added to the end of the list never reshuffle earlier days.
+const LAUNCH_DAY = Math.floor(Date.UTC(2026, 10, 28) / 86400000);   // year, month (0 = January), day. Change this to your real launch date.
+const dailyIndex = slot => (Math.max(0, today - LAUNCH_DAY) * DAILY + slot) % live.length;
 
 function loadSave() { if (TESTING) return {}; try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; } }
 function writeSave() { if (TESTING) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
